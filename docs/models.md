@@ -53,30 +53,18 @@ per-million rates from the [OpenAI pricing page](https://developers.openai.com/a
 ## Context window size
 
 Each model entry exposes a Context Window control in the Copilot Chat model
-picker (`src/models/options.ts`). The options are Auto (the default), fixed
-64K, 128K, and 200K tiers that fit below the model's registered input limit,
-and Maximum. Auto and Maximum keep the default behavior, where the full
-effective context limit from the live directory is available and the Codex
-backend compacts long sessions server-side.
+picker (`src/models/options.ts`): Auto, fixed tiers below the model's input
+limit, and Maximum.
+[Context Window control](https://github.com/copilot-chat-userland/kit/blob/main/docs/context-window.md)
+describes the tiers, how older turns are trimmed, and how the context indicator
+reads the selection.
 
-A specific tier acts as a local upper limit: the selection is stored per model
-by VS Code, never exceeds the model's registered input limit, and when the
-converted request input exceeds the selected tier the oldest conversation turns
-are trimmed before the request is built (`src/kit/history-trim.ts`). The
-first turn, the current turn, and tool-call/reasoning adjacency are always
-preserved, and models without a fitting tier keep their picker unchanged.
+With Auto and Maximum, the full effective context limit from the live directory
+is available and the Codex backend compacts long sessions server-side. Trimming
+also keeps tool-call and reasoning items adjacent.
 
-### Context indicator compatibility
+### Reasoning effort and Speed Mode
 
-Auto uses the model's registered input budget. The context indicator shows that
-input budget plus the response reserve; a numeric context tier replaces only
-the input budget. Auto is stored as `"auto"`, because VS Code interprets numeric
-zero as a zero-token input window. If an existing chat still shows only the
-output limit after upgrading, select Auto again in its Context Window control
-to replace a saved zero selection.
-
-Context Window uses the dedicated tokens group so it remains visible beside
-reasoning controls. VS Code renders only one enum property per group.
 Reasoning effort is always published under `reasoningEffort`, with the exact
 values advertised by the live Codex directory. The VS Code Insiders Copilot SDK
 BYOK bridge reads this specific property when discovering model effort options;

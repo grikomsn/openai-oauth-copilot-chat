@@ -57,29 +57,22 @@ code --install-extension openai-oauth-copilot-chat-<version>.vsix --force
 
 ## Shared kit
 
-`src/kit/` is the [copilot-chat-kit](https://github.com/copilot-chat-userland/kit)
-git submodule shared by every Copilot Chat provider extension. It compiles and
-tests with this repository (`npm test` runs its colocated tests too), so a fresh
-clone needs `git clone --recurse-submodules` or `git submodule update --init`.
-
-- Change shared behavior in the kit repository, push it, then run
-  `git submodule update --remote src/kit` here and commit the bump.
-- Keep provider quirks (auth, dialect extensions, cost tables, usage domains)
-  in this repository; configure kit modules through their options instead of
-  editing them in place.
-- Dependabot proposes kit bumps weekly; CI checks out submodules.
+`src/kit/` is the
+[copilot-chat-kit](https://github.com/copilot-chat-userland/kit) git submodule
+shared by every Copilot Chat provider extension, so a fresh clone needs
+`git clone --recurse-submodules` or `git submodule update --init`.
+[Developing an extension](https://github.com/copilot-chat-userland/kit/blob/main/docs/extension-development.md#shared-kit)
+covers bumping the kit and what belongs there instead of in this repository.
 
 ## Release workflow
 
-User-visible pull requests normally include a Changeset:
+User-visible changes include a Changeset:
 
 ```bash
 npm run changeset
 ```
 
-Changesets maintains a version pull request on `main`. Merging that pull request publishes the VSIX to the Visual Studio Marketplace and attaches the same artifact to a GitHub release. The release workflow skips an existing version tag, preventing duplicate publication.
-
-The packaged extension contains compiled runtime files, Marketplace metadata, the changelog, license, README, and icon. Source, tests, maps, repository automation, project documentation, and local build artifacts are excluded by `.vscodeignore`.
+Merging the version pull request publishes `grikomsn.openai-oauth-copilot-chat` to the Visual Studio Marketplace and attaches the VSIX to a GitHub release. [Release workflow](https://github.com/copilot-chat-userland/kit/blob/main/docs/extension-development.md#release-workflow) covers the shared pipeline and what the package contains.
 
 ## Native contract checks
 

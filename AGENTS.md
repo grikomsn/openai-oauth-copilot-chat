@@ -10,7 +10,7 @@
 ## Code map
 
 - `src/extension.ts`: activation and dependency wiring.
-- `src/kit/`: shared [copilot-chat-kit](https://github.com/grikomsn/copilot-chat-kit) git submodule (Unicode-safe JSON, errors, retry, request deadlines, SSE and Chat Completions parsing, message conversion, history trimming, response writing, usage payloads, pricing, context tiers, credentials, models.dev snapshots, inline-suggestion shell, VS Code API augmentations). Provider quirks stay outside it and configure it through options.
+- `src/kit/`: shared [copilot-chat-kit](https://github.com/copilot-chat-userland/kit) git submodule (Unicode-safe JSON, errors, retry, request deadlines, SSE and Chat Completions parsing, message conversion, history trimming, response writing, usage payloads, pricing, context tiers, credentials, models.dev snapshots, inline-suggestion shell, VS Code API augmentations). Provider quirks stay outside it and configure it through options.
 - `src/commands/`: commands, account UI, diagnostics, and usage workflows.
 - `src/auth/auth.ts`: PKCE sign-in, refresh, callback handling, and secret persistence.
 - `src/provider.ts`: VS Code chat-provider integration and Responses API translation.

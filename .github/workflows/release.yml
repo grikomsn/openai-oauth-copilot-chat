@@ -24,7 +24,7 @@ jobs:
           submodules: true
           fetch-depth: 0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: npm
@@ -34,19 +34,18 @@ jobs:
 
       - name: Create or update version pull request
         id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          version: npm run version
-          commit: 'chore: version extension'
-          title: 'chore: version extension'
-          # git-cli: the github-api mode diffs the tree with isomorphic-git, which
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          version-script: npm run version
+          commit-message: 'chore: version extension'
+          pr-title: 'chore: version extension'
+          # git-cli: the GitHub API mode diffs the tree with isomorphic-git, which
           # misreads the src/kit submodule gitlink and requests an invalid deletion.
-          commitMode: git-cli
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          push-with-git-cli: true
 
       - name: Determine release version
-        if: steps.changesets.outputs.hasChangesets == 'false'
+        if: steps.changesets.outputs.has-changesets == 'false'
         id: release
         shell: bash
         run: |

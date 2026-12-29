@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+### Patch Changes
+
+- 86ba5d6: Point repository, support, and documentation links at the new `copilot-chat-userland/codex-bridge` home. The Marketplace extension ID is unchanged.
+
 ## 1.3.0
 
 ### Minor Changes
